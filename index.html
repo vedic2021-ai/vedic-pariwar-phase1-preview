@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#082114" />
+  <meta name="description" content="VEDIC PARIWAR (Om Shree Vedic Pariwar Foundation) — Strictly Zero-Cost Central Digital Management Platform." />
+  <title>ॐ श्री VEDIC PARIWAR FOUNDATION — Digital Platform</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/jpeg" href="./assets/vedic-logo.jpg" />
+  <link rel="apple-touch-icon" href="./assets/vedic-logo.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Free Open-Source Leaflet.js for OpenStreetMap (Zero Google Maps Cost!) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="brand-lockup" data-nav="home">
+          <img src="./assets/vedic-logo.jpg" alt="Vedic Pariwar Logo" class="brand-logo-img js-brand-logo" />
+          <div class="brand-text">
+            <span class="brand-om js-brand-om">ॐ श्री</span>
+            <span class="brand-title js-brand-title">VEDIC PARIWAR</span>
+            <span class="brand-sub js-brand-sub">FOUNDATION</span>
+          </div>
+        </div>
+        <div class="sidebar-tagline js-brand-tagline">स्वस्थ परिवार • समृद्ध संसार</div>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-section-label">मुख्य मंच</div>
+        <button class="nav-btn active" data-nav="home">
+          <span class="nav-icon" data-ico="home"></span> Home / मुख्य पृष्ठ
+        </button>
+        <button class="nav-btn" data-nav="groups">
+          <span class="nav-icon" data-ico="groups"></span> Groups & Dashboards
+          <span class="nav-badge" id="nav-groups-count">6</span>
+        </button>
+        <button class="nav-btn" data-nav="listings">
+          <span class="nav-icon" data-ico="map"></span> Listings & Map
+        </button>
+        <button class="nav-btn" data-nav="media">
+          <span class="nav-icon" data-ico="video"></span> YouTube & Media
+        </button>
+
+        <div class="nav-section-label">सदस्य व प्रशासन</div>
+        <button class="nav-btn" data-nav="profile">
+          <span class="nav-icon" data-ico="user"></span> मेरा Profile & ID
+        </button>
+        <button class="nav-btn" data-nav="admin">
+          <span class="nav-icon" data-ico="shield"></span> Main Admin (17)
+        </button>
+        <button class="nav-btn" data-nav="architecture">
+          <span class="nav-icon" data-ico="layers"></span> Free Limits & Policy
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-light btn-sm" id="btn-show-popup-side" style="width:100%;">
+          Welcome Popup देखें
+        </button>
+        <div class="free-guarantee-card">
+          <strong>Strictly Zero-Cost Mode</strong>
+          Phase 1 Local Demo • No Card, No Paid API, No Live DB Yet.
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT WRAP ==================== -->
+    <div class="main-wrap">
+      <!-- Honest Demo vs Live Banner -->
+      <div class="demo-banner" role="status">
+        <span><strong>Phase 1 Local Working Preview (Demo State):</strong> सभी डेटा ब्राउज़र के <code>localStorage</code> में है — Live Supabase DB, Auth व RLS <strong>Phase 2</strong> में आपकी लिखित अनुमति के बाद जुड़ेंगे।</span>
+        <span class="badge badge-free">₹0 Zero-Cost Lock</span>
+      </div>
+
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-mobile-brand brand-lockup" data-nav="home">
+            <img src="./assets/vedic-logo.jpg" alt="Vedic Pariwar Logo" class="brand-logo-img js-brand-logo" />
+            <div class="brand-text">
+              <span class="brand-om js-brand-om" style="color:var(--gold-700);">ॐ श्री</span>
+              <span class="brand-title js-brand-title" style="color:var(--emerald-900);">VEDIC PARIWAR</span>
+              <span class="brand-sub js-brand-sub" style="color:var(--gold-700);">FOUNDATION</span>
+            </div>
+          </div>
+          <div class="page-context">
+            <div class="page-context-title" id="topbar-title">केंद्रीय डिजिटल प्रबंधन मंच</div>
+            <div class="page-context-sub" id="topbar-sub">OM SHREE VEDIC PARIWAR FOUNDATION • Final Phase 1 Prototype</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btn-install-pwa" title="App Install करें (PWA)" style="display:none;">
+            <span data-ico="download"></span>
+          </button>
+          <button class="icon-btn" id="btn-open-notifications" title="Notifications">
+            <span data-ico="bell"></span>
+            <span class="icon-dot" id="notif-dot"></span>
+          </button>
+          <button class="btn btn-emerald btn-sm" data-nav="admin">Admin</button>
+        </div>
+      </header>
+
+      <!-- Main Panels -->
+      <main class="content-area">
+        <!-- ================= 1. HOME ================= -->
+        <section id="view-home" class="view-panel active">
+          <div class="hero-card">
+            <img src="./assets/hero-banner.jpg" alt="Vedic herbs and brass kalash" class="hero-bg" />
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <div class="hero-om js-brand-om">ॐ श्री</div>
+              <h1 class="hero-title js-brand-title">VEDIC PARIWAR</h1>
+              <div class="hero-subbrand js-brand-sub">FOUNDATION</div>
+              <p class="hero-tagline">
+                स्वस्थ परिवार • समृद्ध संसार। SHG, Gaushala, JAI GOUMATA, MJKYPPA और भविष्य के सभी Groups को जोड़ने वाला एक प्रीमियम, Strictly Zero-Cost डिजिटल मंच।
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-gold" data-nav="profile">सदस्य बनें / मेरा ID</button>
+                <button class="btn btn-outline-light" data-nav="groups">सभी Groups देखें</button>
+                <button class="btn btn-outline-light" id="btn-replay-popup">Welcome Popup</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-row" id="home-stats"></div>
+
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">प्रमुख Groups (SHG • Gaushala • JAI GOUMATA • MJKYPPA)</h2>
+              <p class="section-sub">हर Group का अपना स्वतंत्र Dashboard, Logo, Membership ID और Settings।</p>
+            </div>
+            <button class="btn btn-outline btn-sm" data-nav="groups">सभी Groups →</button>
+          </div>
+          <div class="grid-3" id="home-groups-grid" style="margin-bottom:28px;"></div>
+
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">चयनित YouTube वीडियो</h2>
+              <p class="section-sub">Embed Player में देखें या Go to YouTube चुनें (100% Free Bandwidth)।</p>
+            </div>
+            <button class="btn btn-outline btn-sm" data-nav="media">वीडियो गैलरी →</button>
+          </div>
+          <div class="grid-3" id="home-videos-grid" style="margin-bottom:28px;"></div>
+
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">सत्यापित क्षेत्रीय Listings</h2>
+              <p class="section-sub">OpenStreetMap + GPS लोकेशन आधारित National → Village नेटवर्क।</p>
+            </div>
+            <button class="btn btn-outline btn-sm" data-nav="listings">Map पर देखें →</button>
+          </div>
+          <div class="grid-2" id="home-listings-grid"></div>
+        </section>
+
+        <!-- ================= 2. GROUPS ================= -->
+        <section id="view-groups" class="view-panel">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Central Groups Hub & स्वतंत्र Dashboards</h2>
+              <p class="section-sub">SHG, Gaushala, JAI GOUMATA, MJKYPPA और अन्य प्रकल्प — किसी भी Group का "Dashboard खोलें" दबाएँ।</p>
+            </div>
+            <button class="btn btn-gold btn-sm" data-nav="admin" data-admin-mod="groups">+ नया Group (Admin)</button>
+          </div>
+          <div class="grid-3" id="all-groups-grid"></div>
+        </section>
+
+        <!-- ================= 3. LISTINGS & OPENSTREETMAP ================= -->
+        <section id="view-listings" class="view-panel">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Universal Listings & OpenStreetMap Explorer</h2>
+              <p class="section-sub">100% Free OpenStreetMap + Leaflet.js + Browser GPS • Cached coordinates (Nominatim safe policy)।</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" id="btn-find-nearby">Nearby GPS खोजें</button>
+              <button class="btn btn-gold btn-sm" id="btn-new-listing">+ नई Listing जोड़ें</button>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:14px;">
+            <div class="form-group">
+              <input class="form-control" id="listing-search-input" placeholder="शीर्षक, ग्राम, जिला या राज्य खोजें..." />
+            </div>
+            <div class="form-group">
+              <select class="form-control" id="listing-cat-filter">
+                <option value="all">सभी श्रेणियाँ (Categories)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="listing-filters"></div>
+
+          <div class="map-layout">
+            <div>
+              <div id="osm-map" class="map-box" aria-label="Interactive OpenStreetMap"></div>
+              <div style="font-size:0.75rem;color:var(--ink-500);margin-top:6px;">
+                Map Data © OpenStreetMap Contributors • Nominatim Policy: Max 1 req/sec, no bulk requests — Coordinates cached in DB.
+              </div>
+            </div>
+            <div id="listings-stack" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </section>
+
+        <!-- ================= 4. YOUTUBE & MEDIA ================= -->
+        <section id="view-media" class="view-panel">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">YouTube वीडियो, Photo Gallery एवं Documents</h2>
+              <p class="section-sub">YouTube मुख्य आधार है • Copyright व Embed प्रतिबंधों का पालन • Free Storage सीमा स्पष्ट दर्शाई गई है।</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" id="btn-short-clip-info">Direct Clip (≤5 MB)</button>
+              <button class="btn btn-gold btn-sm" id="btn-submit-video">+ YouTube लिंक जोड़ें</button>
+            </div>
+          </div>
+
+          <div class="tabs-bar" id="media-tabs">
+            <button class="tab-btn active" data-media-tab="videos">YouTube Videos</button>
+            <button class="tab-btn" data-media-tab="photos">Photo Gallery & Compressor</button>
+            <button class="tab-btn" data-media-tab="docs">PDF & Documents</button>
+          </div>
+
+          <div id="media-panel-videos" class="admin-subpanel active">
+            <div class="grid-3" id="all-videos-grid"></div>
+          </div>
+
+          <div id="media-panel-photos" class="admin-subpanel">
+            <div class="compress-box">
+              <strong style="color:var(--emerald-900);display:block;margin-bottom:4px;">Free Storage सुरक्षा: Client-Side Photo Compressor Demo (≤ 200 KB)</strong>
+              <p style="font-size:0.8rem;color:var(--ink-700);margin-bottom:10px;">
+                Supabase Free Storage की कुल सीमा <strong>1 GB (No Card)</strong> है — कोई Unlimited Storage दावा नहीं। कोई भी फोटो चुनकर लाइव WebP कंप्रेशन परीक्षण करें:
+              </p>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <input type="file" id="photo-compress-input" accept="image/*" class="form-control" style="max-width:300px;" />
+                <span id="photo-compress-result" style="font-size:0.82rem;color:var(--emerald-900);font-weight:600;"></span>
+              </div>
+            </div>
+            <div class="grid-2" id="photo-albums-grid"></div>
+          </div>
+
+          <div id="media-panel-docs" class="admin-subpanel">
+            <div id="documents-list"></div>
+          </div>
+        </section>
+
+        <!-- ================= 5. PROFILE & REGISTRATION ================= -->
+        <section id="view-profile" class="view-panel">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Member Registration, Profile & Digital ID Card</h2>
+              <p class="section-sub">1 Main Account (VP-IN-XXXX) • Duplicate WhatsApp नंबर ब्लॉक • Password/PIN वैकल्पिक</p>
+            </div>
+            <button class="btn btn-gold btn-sm" id="btn-open-register">+ नया Member Registration Demo</button>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div>
+              <div class="id-card" id="digital-id-card" style="margin-bottom:18px;"></div>
+
+              <div class="surface-card" style="margin-bottom:18px;">
+                <h3 style="font-size:1rem;color:var(--emerald-900);margin-bottom:12px;">जुड़े हुए Groups एवं अलग Membership IDs</h3>
+                <div id="member-joined-groups"></div>
+              </div>
+
+              <div class="surface-card" id="wa-verify-card"></div>
+            </div>
+
+            <div class="surface-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <div>
+                  <h3 style="font-size:1.05rem;color:var(--emerald-900);">मेरा Profile नियंत्रित करें</h3>
+                  <p style="font-size:0.78rem;color:var(--ink-500);">Admin द्वारा सेट Dynamic Profile Fields के साथ</p>
+                </div>
+                <span class="badge badge-limited">DEMO (Local)</span>
+              </div>
+              <form id="profile-form" class="form-grid"></form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 6. CENTRAL ADMIN PANEL (17 MODULES!) ================= -->
+        <section id="view-admin" class="view-panel">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Main Admin Dashboard — Full Control (17 Modules)</h2>
+              <p class="section-sub">Premium Card-Based Interface • प्रत्येक बदलाव नीचे Audit Log में रिकॉर्ड होता है।</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" id="btn-push-test">Browser Push Test</button>
+              <button class="btn btn-emerald btn-sm" id="btn-reset-demo">Demo Reset</button>
+            </div>
+          </div>
+
+          <div class="admin-module-grid" id="admin-module-grid"></div>
+          <div id="admin-module-body"></div>
+        </section>
+
+        <!-- ================= 7. FREE ARCHITECTURE MATRIX ================= -->
+        <section id="view-architecture" class="view-panel">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Strict Zero-Cost Limits & Honest Feasibility Matrix</h2>
+              <p class="section-sub">जो Free में संभव नहीं है उसे स्पष्ट Pending रखा गया है — कोई hidden cost या false claim नहीं।</p>
+            </div>
+            <span class="badge badge-free">Verified Dec 2026</span>
+          </div>
+
+          <div class="grid-3" id="arch-provider-cards" style="margin-bottom:22px;"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>सुविधा / मॉड्यूल</th><th>स्थिति</th><th>तकनीकी समाधान व वास्तविक सीमा</th></tr></thead>
+              <tbody id="feasibility-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bnav-btn active" data-nav="home"><span data-ico="home"></span><span>Home</span></button>
+    <button class="bnav-btn" data-nav="groups"><span data-ico="groups"></span><span>Groups</span></button>
+    <button class="bnav-btn" data-nav="listings"><span data-ico="map"></span><span>Map</span></button>
+    <button class="bnav-btn" data-nav="media"><span data-ico="video"></span><span>Media</span></button>
+    <button class="bnav-btn" data-nav="admin"><span data-ico="shield"></span><span>Admin</span></button>
+  </nav>
+
+  <!-- ==================== WELCOME POPUP ==================== -->
+  <div class="modal-backdrop" id="welcome-backdrop" role="dialog" aria-modal="true" aria-label="Welcome to Vedic Pariwar">
+    <div id="welcome-popup-mount"></div>
+  </div>
+
+  <!-- ==================== GENERIC MODAL ==================== -->
+  <div class="modal-backdrop" id="generic-modal" role="dialog" aria-modal="true">
+    <div class="modal-card" id="generic-modal-card">
+      <div class="modal-head">
+        <h3 id="generic-modal-title" style="font-size:1.05rem;color:var(--emerald-900);">Modal</h3>
+        <button class="close-btn" id="generic-modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="generic-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./js/supabase-adapter.js"></script>
+  <script src="./js/image-compress.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/admin.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
